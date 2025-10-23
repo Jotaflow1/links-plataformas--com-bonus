@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🌟 Plataformas com Bônus 🌟</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      color: #0ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #000; /* Fundo preto */
+      position: relative;
+      z-index: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #000;
+      background-image:
+        url('https://cdn-icons-png.flaticon.com/512/2903/2903087.png'),   /* Casa */
+        url('https://cdn-icons-png.flaticon.com/512/3221/3221829.png'),   /* Carro */
+        url('https://cdn-icons-png.flaticon.com/512/4919/4919990.png'),   /* Dinheiro */
+        url('https://cdn-icons-png.flaticon.com/512/3220/3220389.png'),   /* Iate */
+        url('https://cdn-icons-png.flaticon.com/512/819/819697.png'),     /* Helicóptero */
+        url('https://cdn-icons-png.flaticon.com/512/616/616408.png');     /* Dólar */
+      background-repeat: no-repeat;
+      background-position:
+        10% 20%,
+        80% 15%,
+        40% 70%,
+        70% 80%,
+        25% 85%,
+        85% 75%;
+      background-size: 100px 100px;
+      opacity: 0.07;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    h1 {
+      color: #00ffff;
+      text-shadow: 0 0 8px #0ff, 0 0 20px #0ff;
+      margin-bottom: 1rem;
+      z-index: 1;
+      position: relative;
+    }
+
+    #linkForm {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 600px;
+      background: #111;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #0ff;
+      z-index: 1;
+      position: relative;
+    }
+
+    input, button {
+      padding: 12px 15px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background-color: #222;
+      color: #0ff;
+      box-shadow: 0 0 8px #0ff inset;
+    }
+
+    input[type="text"]:focus {
+      box-shadow: 0 0 15px #0ff;
+      border: 2px solid #0ff;
+    }
+
+    button {
+      background: #0ff;
+      color: #000;
+      cursor: pointer;
+      font-weight: bold;
+      border: 2px solid #0ff;
+      flex-shrink: 0;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0cc;
+      color: #fff;
+    }
+
+    #links {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+      max-width: 600px;
+      overflow-y: auto;
+      max-height: 70vh;
+      z-index: 1;
+      position: relative;
+    }
+
+    .link-item {
+      background: #111;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 2px solid #0ff;
+      box-shadow: 0 0 10px #0ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .link-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex: 1;
+    }
+
+    .link-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid #0ff;
+      background-color: #000;
+    }
+
+    .link-info a {
+      color: #0ff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-shadow: 0 0 5px #0ff;
+    }
+
+    .link-info a:hover {
+      color: #0cc;
+      text-decoration: underline;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .buttons button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      background-color: #0ff;
+      color: #000;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .buttons button:hover {
+      background-color: #0cc;
+      color: #fff;
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff;
+      z-index: 1;
+      position: relative;
+    }
+
+    /* Animação de emojis */
+    .emoji-animation {
+      display: inline-block;
+      animation: bounce 1s ease infinite alternate;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌟 Plataformas com Bônus 🌟</h1>
+  <form id="linkForm">
+    <input type="text" id="linkName" placeholder="Nome da plataforma" required />
+    <input type="text" id="linkURL" placeholder="https://exemplo.com" required />
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <div id="links"></div>
+
+  <footer>
+    Criado por: <strong>Djota</strong> 🎧
+  </footer>
+
+  <script>
+    const form = document.getElementById('linkForm');
+    const nameInput = document.getElementById('linkName');
+    const urlInput = document.getElementById('linkURL');
+    const linksContainer = document.getElementById('links');
+
+    // Variável para determinar se o usuário é um editor (você pode alterar o valor para 'false' quando for outro usuário)
+    const isAdmin = true;  // Alterar para `false` quando não for você.
+
+    const emojis = ['🌟', '🔥', '💥', '🎉', '✨', '💎', '💣', '⚡', '🎮', '🎬'];
+
+    // Carrega os links do localStorage quando a página carrega
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLinks = JSON.parse(localStorage.getItem('meusLinks')) || [];
+      savedLinks.forEach(link => {
+        addLink(link.name, link.url, false);
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = nameInput.value.trim();
+      const url = urlInput.value.trim();
+
+      if (name && url) {
+        addLink(name, url, true);
+        nameInput.value = '';
+        urlInput.value = '';
+      }
+    });
+
+    function addLink(name, url, save = true) {
+      const item = document.createElement('div');
+      item.className = 'link-item';
+
+      const info = document.createElement('div');
+      info.className = 'link-info';
+
+      const img = document.createElement('img');
+      img.className = 'link-image';
+      img.src = getPlatformImage(url);
+      img.alt = 'Plataforma';
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+
+      const randomEmojiStart = emojis[Math.floor(Math.random() * emojis.length)];
+      const randomEmojiEnd = emojis[Math.floor(Math.random() * emojis.length)];
+
+      // Emojis animados no começo e fim do nome
+      link.innerHTML = `<span class="emoji-animation">${randomEmojiStart}</span> ${name} <span class="emoji-animation">${randomEmojiEnd}</span>`;
+
+      info.appendChild(img);
+      info.appendChild(link);
+
+      const buttons = document.createElement('div');
+      buttons.className = 'buttons';
+
+      const openBtn = document.createElement('button');
+      openBtn.textContent = 'Clique aqui';
+      openBtn.onclick = () => window.open(url, '_blank');
+
+      // Condicional para exibir o botão "Remover" apenas para quem é editor
+      if (isAdmin) {
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = 'Remover';
+        removeBtn.onclick = () => {
+          item.remove();
+          saveLinksToStorage();
+        };
+        buttons.appendChild(removeBtn);
+      }
+
+      buttons.appendChild(openBtn);
+      item.appendChild(info);
+      item.appendChild(buttons);
+
+      linksContainer.appendChild(item);
+
+      if (save) {
+        saveLinksToStorage();
+      }
+    }
+
+    function getPlatformImage(url) {
+      try {
+        const domain = new URL(url).hostname;
+        return `https://www.google.com/s2/favicons?sz=64&domain=${domain}`;
+      } catch (error) {
+        return 'https://via.placeholder.com/60?text=🌐';
+      }
+    }
+
+    function saveLinksToStorage() {
+      const items = [...linksContainer.children];
+      const links = items.map(item => {
+        const linkElement = item.querySelector('a');
+        return {
+          name: linkElement.textContent.replace(/[🌟🔥💥🎉✨💎💣⚡🎮🎬]/g, '').trim(), // Remove emojis para salvar só o nome limpo
+          url: linkElement.href
+        };
+      });
+      localStorage.setItem('meusLinks', JSON.stringify(links));
+    }
+  </script>
+</body>
+</html>
